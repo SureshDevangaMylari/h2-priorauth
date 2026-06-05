@@ -1,0 +1,19 @@
+question,answer
+What is the reason for this request?,A MRCP or bile duct problem is the reason for this request.
+Did the patient have recent gall bladder surgery?,The patient did have recent gallbladder surgery.
+Is an ERCP (Endoscopic Retrograde Cholangiopancreatography) planned or being considered for this patient?,An ERCP is NOT planned nor being considered for this patient.
+Is this a request for a Thoracic Spine MRI?,This is a request for a thoracic spine MRI.
+Why is this study being ordered?,This study is being ordered for Known Tumor with or without metastasis
+Is this a request for a Lumbar Spine CT?,This is a request for a lumbar spine CT.
+Why is this study being ordered?,This study is being ordered for Known Tumor with or without metastasis
+Is this a request for a Hip MRI?,This is a requests for a hip MRI.
+Is the study requested for hip pain?,The request is not for hip pain.
+the study being ordered for any of the followin,The study is for post operative evaluation.
+Why is this study being requested?,This study is requested for evaluation of cancer or a tumor.
+"Does the patient have a known cancer, or suspected tumor or cancer?",The patient has a known cancer.
+"Is the ordering provider an oncologist, urologist, surgical oncologist, gynecologist, gynecologist oncologist, or hematologist oncologist? (System Generated Response)","The ordering provider is not an oncologist, urologist, surgical oncologist, gynecologist, gynecologist oncologist, hematologist oncologist."
+What phase of treatment is the patient currently in?,The patient's current treatment plan is for initial staging.
+Why is this study being requested?,This study is being requested for cancer or tumor.
+Does the patient have a known or suspected cancer or tumor?,The patient has a known cancer.
+Does the patient have symptoms concerning for a brain tumor?,The patient has symptoms concerning for a brain tumor.
+Does the patient have or recently had any of the following signs or symptoms?,The patient has trouble speaking.

@@ -1,0 +1,12 @@
+# Anthropic API Key Configuration
+# Copy this file to config.properties and add your API key
+
+# Option 1: Use anthropic.api.key property
+anthropic.api.key=your_api_key_here
+
+# Option 2: Use ANTHROPIC_API_KEY property (alternative)
+# ANTHROPIC_API_KEY=your_api_key_here
+
+# Option 3: Use api.key property (alternative)
+# api.key=your_api_key_here
+
