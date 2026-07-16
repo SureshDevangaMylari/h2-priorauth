@@ -61,7 +61,8 @@ public class LLMService {
     private static final Logger logger = LoggerFactory.getLogger(LLMService.class);
     /** Same logical base as {@code LLM_BASE_URL=http://10.1.242.250/v1}; chat uses …/v1/chat/completions. */
     private static final String DEFAULT_API_URL = "http://10.1.242.250/v1/chat/completions";
-    private static final String DEFAULT_MODEL = "qwen3-vl-30b";
+    /** Must match a model id returned by GET /v1/models on the self-hosted server. */
+    private static final String DEFAULT_MODEL = "Qwen/Qwen3-VL-30B-A3B-Instruct";
     /** Used when {@code LLM_API_KEY} is unset; override via env in deployment. */
     private static final String DEFAULT_API_KEY = "87aed034064dad7fc743e26a8453c8747de203ccd696122e6d6b51526f8202d8";
     private static final String DEFAULT_EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B";
