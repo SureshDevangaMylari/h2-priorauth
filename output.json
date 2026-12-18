@@ -1,0 +1,6 @@
+{
+  "content_type" : "text",
+  "text" : "Thompson,Jason K\n42 M 02/07/1984\nPRE SDC W.SS\n05/29/26 13:00 -\nAMERIHEALTH CARITAS\nOutpatient Surgical Services\nPending\nWH0008454100\nW020011241\nL00084618\nL0-B20260504105959722\nEffective:05/04/26 -",
+  "text_elements" : [ "Thompson,Jason K", "42 M 02/07/1984", "PRE SDC W.SS", "05/29/26 13:00 -", "AMERIHEALTH CARITAS", "Outpatient Surgical Services", "Pending", "WH0008454100", "W020011241", "L00084618", "L0-B20260504105959722", "Effective:05/04/26 -" ],
+  "billing_notes" : "Effective:05/04/26 -"
+}

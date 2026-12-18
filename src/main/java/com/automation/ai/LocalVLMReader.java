@@ -26,8 +26,8 @@ public class LocalVLMReader {
     private static final Logger logger = LoggerFactory.getLogger(LocalVLMReader.class);
     private final String apiUrl;
     private final ObjectMapper objectMapper = new ObjectMapper();
-    private static final String DEFAULT_API_URL = "http://10.1.242.250/v1/chat/completions";
-    private static final String DEFAULT_MODEL = "Qwen/Qwen3-VL-30B-A3B-Instruct";
+    private static final String DEFAULT_API_URL = "http://10.1.242.249/v1/chat/completions";
+    private static final String DEFAULT_MODEL = "qwen3-vl-30b";
     /** Used when {@code LLM_API_KEY} is unset; override via env in deployment. */
     private static final String DEFAULT_API_KEY = "87aed034064dad7fc743e26a8453c8747de203ccd696122e6d6b51526f8202d8";
     private static final String DEFAULT_EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B";

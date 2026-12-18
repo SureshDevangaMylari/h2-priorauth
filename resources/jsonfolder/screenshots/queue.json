@@ -1,0 +1,25 @@
+{
+  "content_type" : "table",
+  "headers" : [ "CLAIM #", "SERVICE DATE", "PVDR", "PATIENT", "PAYER", "STATUS", "CHARGES", "PMTS/ADJS", "ADJUSTMENT", "WITHHELD", "BALANCE" ],
+  "rows" : [ ],
+  "summary" : {
+    "filter_options" : {
+      "claim_status" : "Coding Audit",
+      "assigned_to" : "dropdown available",
+      "additional_insurance_condition" : "dropdown available",
+      "sort_by" : "Service Date",
+      "claim_no" : "sortable"
+    },
+    "view_options" : {
+      "locked_claims" : true,
+      "unlocked_claims" : true,
+      "finance_charge_claims" : true,
+      "voided_claims" : true,
+      "statement_hold" : true,
+      "zero_charge_claims" : true
+    },
+    "action_buttons" : [ "Claims", "Billing", "Claims IPE", "Lock/UnLock", "Copy" ],
+    "search_functionality" : "Search by Last name, First"
+  },
+  "billing_notes" : ""
+}

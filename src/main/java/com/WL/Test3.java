@@ -29,26 +29,26 @@ import com.automation.ai.SmartImageReader;
 import gnu.cajo.Cajo.Searchable;
 
 public class Test3 {
-    static SikuliService sikuli = new SikuliService();
+	static SikuliService sikuli = new SikuliService();
 
-    static void search(String claimNum) throws InterruptedException {
+	static void search(String claimNum) throws InterruptedException {
 
-	TextService.findTextLocation(claimNum, 0, 0, 0, 0);
+		TextService.findTextLocation(claimNum, 0, 0, 0, 0);
 
-    }
+	}
 
-    public static void main(String[] args) throws Exception {
-	Map<String, String> data = new HashMap<String, String>();
-	data.put("cpt1", "71271");
-	data.put("icd", "F17.210");
+	public static void main(String[] args) throws Exception {
+		SikuliService sk = new SikuliService();
+		Thread.sleep(3000);
+		ScreenshotService screenshotService = new ScreenshotService();
+//		String screenshotclaim = screenshotService.takeScreenshot("rowcount2", 3, 25, 50, 8.67);
+// 
 
-	H2Service h2 = new H2Service();
-	Map<String, Object> authInfo = new HashMap<String, Object>();
-	SikuliService.click("mediechTab.png");
-	Thread.sleep(1000);
-//	h2.upload();
-	Thread.sleep(1000);
-	Result status = Result.NoAuthReq;
-	h2.postComments(status, authInfo, data);
-    }
+		sk.click("EMR.png");
+		sk.click("providerNotes.png",3);
+		sk.click("subcategory.png",3);
+		sk.click("date.png",3);
+		
+		//Essig,Samuel
+	}
 }

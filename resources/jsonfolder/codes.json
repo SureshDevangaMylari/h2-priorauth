@@ -1,0 +1,11 @@
+{
+  "diagnosis_data" : {
+    "code_set" : "",
+    "drg_version" : "",
+    "primary" : "",
+    "codes" : [ ]
+  },
+  "procedure_data" : [ ],
+  "hcpcs_cpt_codes" : [ ],
+  "hcpcs_cpt_modifiers" : [ ]
+}

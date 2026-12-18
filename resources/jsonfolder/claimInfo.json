@@ -1,0 +1,24 @@
+{
+  "content_type" : "document",
+  "sections" : [ {
+    "title" : "Recipient is Eligible",
+    "content" : "Status header indicating eligibility"
+  }, {
+    "title" : "SEARCH CRITERIA",
+    "content" : "NPI: 1760622740, Subscriber ID: W231572252, Date of Birth: 05/22/1969, Eligibility Coverage Type: Medical Care, Date of Service: 12/09/2025"
+  }, {
+    "title" : "SUBSCRIBER",
+    "content" : "Name: YATTEAU, ERIC, Member ID Number: W231572252, Group Number: 03086170150002, Group Name: ENDURANCE U.S. HOLDINGS CORPORATION"
+  }, {
+    "title" : "DEPENDENT",
+    "content" : "Name: YATTEAU, RACHEL, Plan Number: 0308617, Address: 14684 TIMBER PT ALPHARETTA, GA 30004, Date of Birth: 05/22/1969, Sex: Female, Relationship: Spouse, Plan Begin Date: 08/31/2020, Service Date(s): 12/09/2025, Eligibility Begin Date: 11/14/2016"
+  }, {
+    "title" : "ACTIVE COVERAGE",
+    "content" : "Coverage Level: Family, Service Type: Health Benefit Plan Coverage, Insurance Type: PPO, Plan Coverage Description: HSA Open Choice"
+  }, {
+    "title" : "OTHER SOURCE OF DATA",
+    "content" : "Additional data source section"
+  } ],
+  "text" : "Recipient is Eligible SEARCH CRITERIA NPI 1760622740 Subscriber ID W231572252 Date of Birth 05/22/1969 Eligibility Coverage Type Medical Care Date of Service 12/09/2025 SUBSCRIBER Name YATTEAU, ERIC Member ID Number W231572252 Group Number 03086170150002 Group Name ENDURANCE U.S. HOLDINGS CORPORATION DEPENDENT Name YATTEAU, RACHEL Plan Number 0308617 Address 14684 TIMBER PT ALPHARETTA, GA 30004 Date of Birth 05/22/1969 Sex Female Relationship Spouse Plan Begin Date 08/31/2020 Service Date(s) 12/09/2025 Eligibility Begin Date 11/14/2016 ACTIVE COVERAGE Coverage Level Service Type Insurance Type Plan Coverage Description Family Health Benefit Plan Coverage PPO HSA Open Choice OTHER SOURCE OF DATA",
+  "billing_notes" : ""
+}

@@ -1,0 +1,28 @@
+{
+  "diagnosis_data" : {
+    "code_set" : "ICD10",
+    "drg_version" : "43",
+    "primary" : "Y",
+    "codes" : [ {
+      "code" : "Z12.11",
+      "description" : "Encounter for screening for malignant neoplasm of colon"
+    } ]
+  },
+  "procedure_data" : [ {
+    "code" : "",
+    "description" : "",
+    "date" : "",
+    "provider" : ""
+  } ],
+  "hcpcs_cpt_codes" : [ {
+    "code" : "45378",
+    "description" : "DIAGNOSTIC COLONOSCOPY",
+    "quantity" : "",
+    "date" : "",
+    "provider" : ""
+  } ],
+  "hcpcs_cpt_modifiers" : [ {
+    "modifier" : "",
+    "description" : ""
+  } ]
+}

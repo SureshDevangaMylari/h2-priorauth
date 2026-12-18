@@ -1,0 +1,34 @@
+{
+  "authorization_num" : "",
+  "referral_num" : "",
+  "precert_num" : "",
+  "tracking_num" : "",
+  "insurance" : "",
+  "pat_policy_number" : "",
+  "referral_type" : "",
+  "status" : "",
+  "status_date" : "",
+  "status_reason" : "",
+  "effective_date" : "",
+  "expiration_date" : "",
+  "assigned_user" : "",
+  "needed_by_date" : "",
+  "referred_by" : {
+    "source" : "",
+    "location" : "",
+    "primary_care_prov" : "",
+    "provider_group" : "",
+    "provider" : "",
+    "office_manager" : "",
+    "office_phone" : ""
+  },
+  "referred_to" : {
+    "destination" : "",
+    "location" : "",
+    "specialty" : "",
+    "provider_group" : "",
+    "provider" : "",
+    "office_manager" : "",
+    "office_phone" : ""
+  }
+}

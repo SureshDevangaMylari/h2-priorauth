@@ -1,0 +1,56 @@
+{
+  "content_type" : "document",
+  "searchCriteria" : {
+    "npi" : "1770662827",
+    "subscriber_id" : "STHB080W1019",
+    "patient_last_name" : "Peer",
+    "patient_first_name" : "Geoffrey",
+    "patient_date_of_birth" : "07/15/1982",
+    "relationship_to_subscriber" : "Self",
+    "eligibility_coverage_type" : "Medical Care",
+    "beginning_date_of_service" : "12/24/2025",
+    "ending_date_of_service" : "12/24/2025"
+  },
+  "subscriber" : {
+    "name" : "PEER, STACEE",
+    "member_id_number" : "STHB080W1019",
+    "case_number" : "Q6A0",
+    "relationship" : "Self"
+  },
+  "dependent" : {
+    "name" : "PEER, GEOFFREY",
+    "group_number" : "GA8039H1BC",
+    "group_name" : "ANTHEM HMO PLAN",
+    "plan_number" : "101",
+    "date_of_birth" : "07/15/1982",
+    "sex" : "Male",
+    "relationship" : "Spouse",
+    "plan_date" : "01/01/2025 - Open-ended"
+  },
+  "activeCoverage" : [ {
+    "plan_network" : "In and Out of Network",
+    "coverage_level" : "Family",
+    "service_type" : "Health Benefit Plan Coverage",
+    "insurance_type" : "HMO",
+    "plan_coverage_description" : "OPEN ACCESS HMO",
+    "benefit_date" : "01/01/2025 - 12/31/2025"
+  }, {
+    "plan_network" : "In Network",
+    "service_type" : "Medical Care",
+    "benefit_date" : "01/01/2025 - 12/31/2025"
+  }, {
+    "plan_network" : "In Network",
+    "service_type" : "Durable Medical Equipment",
+    "benefit_date" : "01/01/2025 - 12/31/2025"
+  } ],
+  "healthBenefitPlanCoverage" : [ {
+    "benefit" : "Deductible",
+    "plan_network" : "In Network",
+    "coverage_level" : "Individual",
+    "time_period" : "Calendar Year",
+    "amount" : "$1,300.00",
+    "plan_date" : "01/01/2025 - 12/31/2025"
+  } ],
+  "text" : "NOTICE: This information is classified as individually identifiable healthcare information and is intended strictly for the confidential use of the authorized requestor. Any unauthorized use or disclosure of this information is prohibited.\n\nMember is Eligible\n\nSEARCH CRITERIA\nNPI: 1770662827\nSubscriber ID: STHB080W1019\nPatient Last Name: Peer\nPatient First Name: Geoffrey\nPatient Date of Birth: 07/15/1982\nRelationship to Subscriber: Self\nEligibility Coverage Type: Medical Care\nBeginning Date of Service: 12/24/2025\nEnding Date of Service: 12/24/2025\n\nSUBSCRIBER\nName: PEER, STACEE\nMember ID Number: STHB080W1019\nCase Number: Q6A0\nRelationship: Self\n\nDEPENDENT\nName: PEER, GEOFFREY\nGroup Number: GA8039H1BC\nGroup Name: ANTHEM HMO PLAN\nPlan Number: 101\nDate of Birth: 07/15/1982\nSex: Male\nRelationship: Spouse\nPlan Date: 01/01/2025 - Open-ended\n\nACTIVE COVERAGE\nPlan Network: In and Out of Network, Coverage Level: Family, Service Type: Health Benefit Plan Coverage, Insurance Type: HMO, Plan Coverage Description: OPEN ACCESS HMO, Benefit Date: 01/01/2025 - 12/31/2025\nPlan Network: In Network, Service Type: Medical Care, Benefit Date: 01/01/2025 - 12/31/2025\nPlan Network: In Network, Service Type: Durable Medical Equipment, Benefit Date: 01/01/2025 - 12/31/2025\n\nHEALTH BENEFIT PLAN COVERAGE\nBenefit: Deductible, Plan Network: In Network, Coverage Level: Individual, Time Period: Calendar Year, Amount: $1,300.00, Plan Date: 01/01/2025 - 12/31/2025",
+  "billing_notes" : ""
+}

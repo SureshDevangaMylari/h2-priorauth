@@ -22,6 +22,10 @@ import java.awt.Dimension;
 /**
  * TextService provides text-based automation operations using OCR. Supports
  * text clicking, coordinate finding, and anchor-based operations.
+ * <p>
+ * All action methods return {@code true} on success and {@code false} on failure.
+ * Finder/read methods ({@code findTextLocation}, {@code readTextFromRegion}, etc.)
+ * still return coordinates or text.
  */
 public class TextService {
 
@@ -30,7 +34,7 @@ public class TextService {
     private static Robot robot;
 
     // Default OCR accuracy settings
-    private static final int DEFAULT_RETRY_COUNT = 3; // Increased for better reliability
+    private static final int DEFAULT_RETRY_COUNT = 5; // Increased for better reliability
     private static final int DEFAULT_RETRY_DELAY = 1000; // milliseconds
     private static final int CLICK_DELAY = 200; // milliseconds delay before click
     private static final int POST_CLICK_DELAY = 100; // milliseconds delay after click
@@ -404,6 +408,126 @@ public class TextService {
 	return false;
     }
 
+    /**
+     * Double click on text with retry attempts.
+     *
+     * Example:
+     * {@code TextService.doubleClickText("Reset", 3);}
+     *
+     * @param targetText      The text to find and double-click
+     * @param retryCount      Number of retry attempts
+     * @return true if text was found and double-clicked successfully, false otherwise
+     */
+    public static boolean doubleClickText(String targetText, int retryCount) {
+	if (targetText == null || targetText.trim().isEmpty()) {
+	    logger.error("Target text cannot be empty");
+	    return false;
+	}
+	if (retryCount <= 0) {
+	    logger.error("Retry count must be > 0");
+	    return false;
+	}
+
+	// Ensure OCR is enabled before searching
+	ensureOCREnabled();
+
+	logger.info("Searching for text to double-click (retryCount={}): '{}'", retryCount, targetText);
+
+	for (int attempt = 1; attempt <= retryCount; attempt++) {
+	    try {
+		Match match = null;
+		try {
+		    match = screen.findText(targetText);
+		} catch (FindFailed e) {
+		    // expected when not found
+		    match = null;
+		}
+
+		if (match != null) {
+		    logger.info("Found text: '{}' at ({}, {})", targetText, match.getX(), match.getY());
+		    highlightRegion(match.getX() - 10, match.getY() - 10, 20, 20, DEFAULT_HIGHLIGHT_DURATION);
+
+		    Thread.sleep(CLICK_DELAY);
+		    screen.doubleClick(match);
+		    logger.info("Successfully double-clicked on text: '{}'", targetText);
+		    Thread.sleep(POST_CLICK_DELAY);
+		    return true;
+		}
+
+		logger.debug("Attempt {}/{}: Text not found: '{}'", attempt, retryCount, targetText);
+		if (attempt < retryCount) {
+		    Thread.sleep(DEFAULT_RETRY_DELAY);
+		}
+	    } catch (InterruptedException e) {
+		Thread.currentThread().interrupt();
+		return false;
+	    } catch (Exception e) {
+		logger.error("Error double-clicking text on attempt {}: {}", attempt, e.getMessage(), e);
+		if (attempt < retryCount) {
+		    try {
+			Thread.sleep(DEFAULT_RETRY_DELAY);
+		    } catch (InterruptedException ie) {
+			Thread.currentThread().interrupt();
+			return false;
+		    }
+		}
+	    }
+	}
+
+	logger.error("Failed to find and double-click text: '{}' after {} attempts", targetText, retryCount);
+	return false;
+    }
+
+    /**
+     * Double click on text with a timeout (seconds).
+     *
+     * Example:
+     * {@code TextService.doubleClickTextWithTimeout("Return", 2);}
+     *
+     * @param targetText     The text to find and double-click
+     * @param timeoutSeconds Max wait time in seconds
+     * @return true if text was found and double-clicked successfully, false otherwise
+     */
+    public static boolean doubleClickTextWithTimeout(String targetText, int timeoutSeconds) {
+	if (targetText == null || targetText.trim().isEmpty()) {
+	    logger.error("Target text cannot be empty");
+	    return false;
+	}
+	if (timeoutSeconds <= 0) {
+	    logger.error("Timeout must be > 0 seconds");
+	    return false;
+	}
+
+	logger.info("Waiting up to {}s to double-click text: '{}'", timeoutSeconds, targetText);
+	ensureOCREnabled();
+
+	try {
+	    Match match = screen.waitText(targetText, timeoutSeconds);
+	    if (match == null) {
+		logger.warn("Text '{}' not found within {} seconds", targetText, timeoutSeconds);
+		return false;
+	    }
+
+	    logger.info("Found text: '{}' at ({}, {})", targetText, match.getX(), match.getY());
+	    highlightRegion(match.getX() - 10, match.getY() - 10, 20, 20, DEFAULT_HIGHLIGHT_DURATION);
+
+	    Thread.sleep(CLICK_DELAY);
+	    screen.doubleClick(match);
+	    logger.info("Successfully double-clicked on text: '{}'", targetText);
+	    Thread.sleep(POST_CLICK_DELAY);
+	    return true;
+	} catch (FindFailed e) {
+	    logger.warn("Text '{}' not found within {} seconds", targetText, timeoutSeconds);
+	    return false;
+	} catch (InterruptedException e) {
+	    Thread.currentThread().interrupt();
+	    return false;
+	} catch (Exception e) {
+	    logger.error("Error double-clicking text with timeout: {}", e.getMessage(), e);
+	    return false;
+	}
+    }
+
     // ==================== Find Coordinates Methods ====================
 
     /**
@@ -709,6 +833,131 @@ public class TextService {
 	return false;
     }
 
+    /**
+     * Double-click at a position relative to anchor text using percentage-based offsets
+     * (0-100). Same offset semantics as {@link #anchorClick}.
+     *
+     * @param anchorText    The anchor text to find
+     * @param leftPercent   Offset percentage to the left (0-100)
+     * @param rightPercent  Offset percentage to the right (0-100)
+     * @param topPercent    Offset percentage upward (0-100)
+     * @param bottomPercent Offset percentage downward (0-100)
+     * @return true if double-click was successful, false otherwise
+     */
+    public static boolean anchorDoubleClick(String anchorText, int leftPercent, int rightPercent, int topPercent,
+	    int bottomPercent) {
+	return anchorDoubleClick(anchorText, leftPercent, rightPercent, topPercent, bottomPercent, DEFAULT_RETRY_COUNT);
+    }
+
+    /**
+     * Double-click at a position relative to anchor text using percentage-based offsets
+     * (0-100) with retry count.
+     *
+     * @param anchorText    The anchor text to find
+     * @param leftPercent   Offset percentage to the left (0-100)
+     * @param rightPercent  Offset percentage to the right (0-100)
+     * @param topPercent    Offset percentage upward (0-100)
+     * @param bottomPercent Offset percentage downward (0-100)
+     * @param retryCount    Number of retry attempts
+     * @return true if double-click was successful, false otherwise
+     */
+    public static boolean anchorDoubleClick(String anchorText, int leftPercent, int rightPercent, int topPercent,
+	    int bottomPercent, int retryCount) {
+	if (anchorText == null || anchorText.trim().isEmpty()) {
+	    logger.error("Anchor text cannot be empty");
+	    return false;
+	}
+
+	if (leftPercent < 0 || leftPercent > 100 || rightPercent < 0 || rightPercent > 100 || topPercent < 0
+		|| topPercent > 100 || bottomPercent < 0 || bottomPercent > 100) {
+	    logger.error("Invalid percentage values. All values must be between 0 and 100");
+	    return false;
+	}
+
+	logger.info(
+		"Searching for anchor text to double-click: '{}' with percentage offsets (left: {}%, right: {}%, top: {}%, bottom: {}%)",
+		anchorText, leftPercent, rightPercent, topPercent, bottomPercent);
+
+	ensureOCREnabled();
+
+	for (int attempt = 1; attempt <= retryCount; attempt++) {
+	    try {
+		Match match = null;
+		try {
+		    match = screen.findText(anchorText);
+		} catch (FindFailed e) {
+		    logger.debug("findText failed, trying findAllText...");
+		    try {
+			List<Match> allMatches = screen.findAllText(anchorText);
+			if (allMatches != null && !allMatches.isEmpty()) {
+			    match = allMatches.get(0);
+			    for (Match m : allMatches) {
+				if (m.getScore() > match.getScore()) {
+				    match = m;
+				}
+			    }
+			}
+		    } catch (Exception ex) {
+			logger.debug("findAllText also failed: {}", ex.getMessage());
+		    }
+		}
+
+		if (match != null) {
+		    Location anchorLocation = match.getCenter();
+
+		    int screenWidth = screen.getBounds().width;
+		    int screenHeight = screen.getBounds().height;
+
+		    int horizontalOffset = (int) ((rightPercent - leftPercent) * screenWidth / 100.0);
+		    int verticalOffset = (int) ((bottomPercent - topPercent) * screenHeight / 100.0);
+
+		    Location clickLocation = new Location(anchorLocation.x + horizontalOffset,
+			    anchorLocation.y + verticalOffset);
+
+		    logger.info("Found anchor text at ({}, {}), double-clicking at ({}, {}) with percentage offsets",
+			    anchorLocation.x, anchorLocation.y, clickLocation.x, clickLocation.y);
+
+		    highlightRegion(anchorLocation.x - 10, anchorLocation.y - 10, 20, 20, DEFAULT_HIGHLIGHT_DURATION);
+		    highlightRegion(clickLocation.x - 5, clickLocation.y - 5, 10, 10, DEFAULT_HIGHLIGHT_DURATION);
+
+		    Thread.sleep(CLICK_DELAY);
+		    screen.doubleClick(clickLocation);
+		    logger.info("Successfully double-clicked at anchor offset position using percentages");
+		    Thread.sleep(POST_CLICK_DELAY);
+		    return true;
+		} else {
+		    logger.debug("Attempt {}/{}: Anchor text not found: '{}'", attempt, retryCount, anchorText);
+		    if (attempt < retryCount) {
+			Thread.sleep(DEFAULT_RETRY_DELAY);
+		    }
+		}
+	    } catch (FindFailed e) {
+		logger.warn("Attempt {}/{} failed: {}", attempt, retryCount, e.getMessage());
+		if (attempt < retryCount) {
+		    try {
+			Thread.sleep(DEFAULT_RETRY_DELAY);
+		    } catch (InterruptedException ie) {
+			Thread.currentThread().interrupt();
+			return false;
+		    }
+		}
+	    } catch (Exception e) {
+		logger.error("Error performing anchor double-click with percentages: {}", e.getMessage(), e);
+		if (attempt < retryCount) {
+		    try {
+			Thread.sleep(DEFAULT_RETRY_DELAY);
+		    } catch (InterruptedException ie) {
+			Thread.currentThread().interrupt();
+			return false;
+		    }
+		}
+	    }
+	}
+
+	logger.error("Failed to find anchor text for double-click: '{}' after {} attempts", anchorText, retryCount);
+	return false;
+    }
+
     // ==================== Utility Methods ====================
 
     /**
@@ -747,7 +996,7 @@ public class TextService {
 	}
 
 	logger.info("Waiting for text: '{}' (max wait: {}s)", targetText, maxWait);
-
+   
 	// Ensure OCR is enabled before searching
 	ensureOCREnabled();
 
@@ -1484,6 +1733,20 @@ public class TextService {
     }
 
     /**
+     * Click at a Point.
+     *
+     * @param point The point to click
+     * @return true if click was successful, false otherwise
+     */
+    public static boolean clickAtLocation(Point point) {
+	if (point == null) {
+	    logger.error("Point cannot be null");
+	    return false;
+	}
+	return clickAtLocation(new Location(point.x, point.y));
+    }
+
+    /**
      * Double click at a Location.
      * 
      * @param location The location to double-click
@@ -1508,6 +1771,20 @@ public class TextService {
 	    logger.error("Error double-clicking at location ({}, {}): {}", location.x, location.y, e.getMessage(), e);
 	    return false;
 	}
+    }
+
+    /**
+     * Double click at a Point.
+     *
+     * @param point The point to double-click
+     * @return true if double-click was successful, false otherwise
+     */
+    public static boolean doubleClickAtLocation(Point point) {
+	if (point == null) {
+	    logger.error("Point cannot be null");
+	    return false;
+	}
+	return doubleClickAtLocation(new Location(point.x, point.y));
     }
 
     // ==================== Drag Methods ====================
@@ -1925,7 +2202,7 @@ public class TextService {
 	} else {
 	    readRegion = new Region(x, y, width, height);
 	}
-
+	readRegion.highlight(1.5);
 	// Try to read text from the region
 	for (int attempt = 1; attempt <= retryCount; attempt++) {
 	    try {
@@ -3180,7 +3457,97 @@ public class TextService {
             return "";
         }
     }
-    
+
+    // ==================== Region Action Methods (boolean) ====================
+
+    /**
+     * Find text in a region and click it.
+     *
+     * @return true if text was found and clicked, false otherwise
+     */
+    public static boolean clickTextInRegion(String targetText, int startXPercent, int startYPercent,
+	    int widthPercent, int heightPercent) {
+	Point point = findTextLocation(targetText, startXPercent, startYPercent, widthPercent, heightPercent);
+	if (point == null) {
+	    logger.error("Text '{}' not found in region ({}, {}, {}, {})", targetText, startXPercent, startYPercent,
+		    widthPercent, heightPercent);
+	    return false;
+	}
+	return clickAtLocation(new Location(point.x, point.y));
+    }
+
+    /**
+     * Find text in a region and double-click it.
+     *
+     * @return true if text was found and double-clicked, false otherwise
+     */
+    public static boolean doubleClickTextInRegion(String targetText, int startXPercent, int startYPercent,
+	    int widthPercent, int heightPercent) {
+	Point point = findTextLocation(targetText, startXPercent, startYPercent, widthPercent, heightPercent);
+	if (point == null) {
+	    logger.error("Text '{}' not found in region ({}, {}, {}, {})", targetText, startXPercent, startYPercent,
+		    widthPercent, heightPercent);
+	    return false;
+	}
+	return doubleClickAtLocation(new Location(point.x, point.y));
+    }
+
+    /**
+     * Find anchor text in a region, apply percentage offsets, and click.
+     *
+     * @return true if anchor text was found and click succeeded, false otherwise
+     */
+    public static boolean clickAtAnchorPercent(String anchorText, int startXPercent, int startYPercent,
+	    int widthPercent, int heightPercent, int leftPercent, int rightPercent, int topPercent,
+	    int bottomPercent) {
+	Point point = findTextLocation(anchorText, startXPercent, startYPercent, widthPercent, heightPercent);
+	if (point == null) {
+	    logger.error("Anchor text '{}' not found in region ({}, {}, {}, {})", anchorText, startXPercent,
+		    startYPercent, widthPercent, heightPercent);
+	    return false;
+	}
+
+	Point anchorPoint = getAnchorPercent(point, leftPercent, rightPercent, topPercent, bottomPercent);
+	if (anchorPoint == null) {
+	    return false;
+	}
+
+	return clickAtLocation(new Location(anchorPoint.x, anchorPoint.y));
+    }
+
+    /**
+     * Find anchor text in a region, apply percentage offsets, and double-click.
+     *
+     * @return true if anchor text was found and double-click succeeded, false otherwise
+     */
+    public static boolean doubleClickAtAnchorPercent(String anchorText, int startXPercent, int startYPercent,
+	    int widthPercent, int heightPercent, int leftPercent, int rightPercent, int topPercent,
+	    int bottomPercent) {
+	Point point = findTextLocation(anchorText, startXPercent, startYPercent, widthPercent, heightPercent);
+	if (point == null) {
+	    logger.error("Anchor text '{}' not found in region ({}, {}, {}, {})", anchorText, startXPercent,
+		    startYPercent, widthPercent, heightPercent);
+	    return false;
+	}
+
+	Point anchorPoint = getAnchorPercent(point, leftPercent, rightPercent, topPercent, bottomPercent);
+	if (anchorPoint == null) {
+	    return false;
+	}
+
+	return doubleClickAtLocation(new Location(anchorPoint.x, anchorPoint.y));
+    }
+
+    /**
+     * Check whether text exists in a percentage-based region.
+     *
+     * @return true if text exists in the region, false otherwise
+     */
+    public static boolean textExistsInRegion(String targetText, int startXPercent, int startYPercent,
+	    int widthPercent, int heightPercent) {
+	return findTextLocation(targetText, startXPercent, startYPercent, widthPercent, heightPercent) != null;
+    }
+
     /**
      * Clean and format extracted text as a date (MM/DD/YYYY format).
      * Handles common OCR mistakes in date reading.

@@ -1,0 +1,13 @@
+{
+  "patient_name" : "SMITH, JANE",
+  "gender" : "F",
+  "age" : "34",
+  "dob" : "05/12/1989",
+  "appointment_date" : "06/15/2023 10:00 AM",
+  "insurance" : "Blue Cross Blue Shield",
+  "auth_type" : "Physical Therapy",
+  "status" : "Approved",
+  "wh_number" : "WH1234567",
+  "w_number" : "W7654321",
+  "effective_date" : "06/15/2023"
+}

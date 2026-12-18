@@ -1,0 +1,78 @@
+{
+  "content_type" : "form",
+  "fields" : [ {
+    "label" : "Code Set",
+    "value" : "ICD10",
+    "type" : "text"
+  }, {
+    "label" : "DRG Version",
+    "value" : "43",
+    "type" : "text"
+  }, {
+    "label" : "Primary",
+    "value" : "Y",
+    "type" : "text"
+  }, {
+    "label" : "Code",
+    "value" : "Z12.11",
+    "type" : "text"
+  }, {
+    "label" : "Description",
+    "value" : "Encounter for screening for malignant neoplasm of colon",
+    "type" : "text"
+  }, {
+    "label" : "Code",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Description",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Code",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Description",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Date",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Provider",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Code",
+    "value" : "45378",
+    "type" : "text"
+  }, {
+    "label" : "Description",
+    "value" : "DIAGNOSTIC COLONOSCOPY",
+    "type" : "text"
+  }, {
+    "label" : "Quantity",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Date",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Provider",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Modifier",
+    "value" : "",
+    "type" : "text"
+  }, {
+    "label" : "Description",
+    "value" : "",
+    "type" : "text"
+  } ],
+  "text" : "Main Detail Codes Notes Visits Auth/Referral Screen Diagnosis Data Code Set DRG Version Primary ICD10 43 Y Code Description Z12.11 Encounter for screening for malignant neoplasm of colon Procedure Data Code Description Date Provider HCPCS/CPT Code Data Code Description Quantity Date Provider 45378 DIAGNOSTIC COLONOSCOPY HCPCS/CPT Modifiers Modifier Description",
+  "billing_notes" : ""
+}

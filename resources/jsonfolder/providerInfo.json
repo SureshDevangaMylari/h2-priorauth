@@ -1,0 +1,22 @@
+{
+  "name" : "",
+  "mnemonic" : "",
+  "type" : "",
+  "service" : "",
+  "on_staff_table" : "",
+  "address_line" : "",
+  "city" : "",
+  "state" : "",
+  "zip" : "",
+  "phone" : "",
+  "fax" : "",
+  "full_name_with_credentials" : "",
+  "admit_priv" : "",
+  "on_staff" : "",
+  "provider_group" : "",
+  "allow_scribe_documentation" : "",
+  "npi_number" : "",
+  "specialty" : "",
+  "pager" : "",
+  "ordering_physician" : ""
+}

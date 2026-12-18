@@ -27,9 +27,9 @@ public class PopUp {
     public static void showSnackbarOn(String message, StatusType statusType) {
 	SwingUtilities.invokeLater(() -> {
 	    dismissSnackbar();
-	    SnackbarWindow snackbar = new SnackbarWindow(message, statusType, 0);
-	    currentSnackbar = snackbar;
-	    snackbar.show();
+//	    SnackbarWindow snackbar = new SnackbarWindow(message, statusType, 0);
+//	    currentSnackbar = snackbar;
+////	    snackbar.show();
 	});
     }
 

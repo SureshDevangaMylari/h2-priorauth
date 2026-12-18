@@ -1,0 +1,32 @@
+{
+  "count" : 3,
+  "actions" : [ {
+    "action" : "CHANGE",
+    "type" : "CPT",
+    "target" : "99213",
+    "value" : "99214",
+    "modifier" : "null",
+    "modifierTarget" : "null",
+    "description" : "Change CPT code 99213 to 99214",
+    "originalText" : "Change 99213 to 99214"
+  }, {
+    "action" : "ADD",
+    "type" : "MODIFIER",
+    "target" : "null",
+    "value" : "null",
+    "modifier" : "59",
+    "modifierTarget" : "81002",
+    "description" : "Add modifier 59 to CPT code 81002",
+    "originalText" : "Add Mod 59 to 81002"
+  }, {
+    "action" : "CHANGE",
+    "type" : "CPT",
+    "target" : "80304",
+    "value" : "80307",
+    "modifier" : "null",
+    "modifierTarget" : "null",
+    "description" : "Change CPT code 80304 to 80307",
+    "originalText" : "Change 80304 to 80307"
+  } ],
+  "timestamp" : "Sat Dec 06 14:04:47 IST 2025"
+}

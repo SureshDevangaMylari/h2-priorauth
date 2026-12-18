@@ -24,45 +24,89 @@ import com.WL.util.PopUp;
 import com.WL.util.RobotUtil;
 import com.WL.util.ScreenshotService;
 import com.WL.util.ScreenshotToClaudeService;
+import com.automation.screenshot.TEst;
 
 public class Test6 {
 
-    public static void main(String[] args) throws Exception {
+	public static void main(String[] args) throws Exception {
 
-	Thread.sleep(3000);
-	// WAIT FOR CLIPBOARD UPDATE
+		Thread.sleep(3000);
+		H2FLow flow = new H2FLow();
 
-	Map<String, String> data = new HashMap<String, String>();
-	data.put("cpt1", "71271");
-	data.put("icd", "F17.210");
-	SikuliService.waitUntilLoad("print.png");
-
-	EvolentService evs = new EvolentService();
-	H2Service h2 = new H2Service();
-
-	Map<String, Object> authInfo = evs.getAuthDetails();
-	SikuliService.click("mediechTab.png");
-	Thread.sleep(1000);
-	h2.upload();
-	Thread.sleep(1000);
-	Result status = (authInfo.get("current_status").toString().equals("Approved") ? Result.Approved
-		: Result.Rejected);
-	PopUp.showSnackbarOf(" Agent : completed Auth", PopUp.StatusType.SUCCESS);
-
-	System.out.println(authInfo);
-	h2.postComments(status, authInfo, data);
-
-    }
-    // TODO Auto-generated method stub
-
-    public static void hotkey(int... keys) throws AWTException {
-	Robot robot = new Robot();
-	for (int key : keys) {
-	    robot.keyPress(key);
-	}
-	for (int i = keys.length - 1; i >= 0; i--) {
-	    robot.keyRelease(keys[i]);
+//		SikuliService sk = new SikuliService();
+//		H2HandlerThread2 handler = new H2HandlerThread2();
+//        handler.startThread();
+//		TEst t=new TEst();
+		 
+		Services.criteria();
 	}
 
-    }
+	 
+	static void enterLocation() throws InterruptedException {
+		SikuliService sikuli = new SikuliService();
+
+		SikuliService.anchorClickPercentage("PROBLEM.png", 0, 25, 0, 0);
+		Thread.sleep(2000);
+
+		sikuli.typeText("Include");
+		Thread.sleep(1000);
+		sikuli.pressEnter();
+		Thread.sleep(1000);
+
+		sikuli.click("downArrow.png");
+
+		Thread.sleep(3000);
+
+		List<String> locations = List.of("WMC_Sleep", "WMC_Surgical_Services", "WMC_Cardiology",
+				"UCVH_Imaging_Services", "UCVH_Surgical_Services", "UCVH_Ambulatory_Nursing", "UCVH_Nutrition_Therapy",
+				"AVH_Imaging_Services", "AVH_Surgical", "AVH_Sleep");
+		for (String loc : locations) {
+
+			RobotUtil.pressTab();
+			Thread.sleep(2000);
+
+			sikuli.typeText(loc.replace("_", " "));
+			sikuli.pressEnter();
+
+			Thread.sleep(2000);
+			SikuliService.anchorClickPercentage("rightMark.png", 0, 0, 0, 1.5);
+		}
+		sikuli.click("ok2.png");
+
+	}
+
+	static boolean verify(String memid) throws InterruptedException {
+		SikuliService sk = new SikuliService();
+		sk.click("navinet/healthplan.png");
+
+		sk.click("navinet/amerihealth.png");
+
+		sk.click("navinet/eligibility.png");
+		Thread.sleep(3000);
+		sk.typeText(memid);
+
+		Thread.sleep(2000);
+		sk.pressEnter();
+
+		Thread.sleep(4000);
+
+		if (sk.click("navinet/active.png", 3)) {
+			System.out.println(" active");
+			return true;
+		}
+
+		return false;
+	}
+	// TODO Auto-generated method stub
+
+	public static void hotkey(int... keys) throws AWTException {
+		Robot robot = new Robot();
+		for (int key : keys) {
+			robot.keyPress(key);
+		}
+		for (int i = keys.length - 1; i >= 0; i--) {
+			robot.keyRelease(keys[i]);
+		}
+
+	}
 }

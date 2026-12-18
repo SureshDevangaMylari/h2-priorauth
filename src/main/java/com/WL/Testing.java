@@ -17,11 +17,11 @@ public class Testing {
 //	
 
 //	SikuliService.waitUntilLoad("print.png");
-	SikuliService sk = new SikuliService();
+//	SikuliService sk = new SikuliService();
 //	sk.anchorDoubleClickPercentage("/upload/today.png", 0, 0, 0, 02);
-	ScreenshotService screenshotService = new ScreenshotService();
+//	ScreenshotService screenshotService = new ScreenshotService();
 
-	String screenshotclaim = screenshotService.takeScreenshot("authInfomation", 5, 20, 80, 70.67);
+//	String screenshotclaim = screenshotService.takeScreenshot("authInfomation", 5, 20, 80, 70.67);
 
 	LLMServiceImageToJson ls = new LLMServiceImageToJson(new LLMService());
 	Map<String, Object> details = ls.extractEditAuthDataAndSave("screenshots/editAuth.png",

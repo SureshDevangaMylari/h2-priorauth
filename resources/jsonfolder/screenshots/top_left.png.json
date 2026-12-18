@@ -1,0 +1,174 @@
+{
+  "content_type" : "form",
+  "fields" : [ {
+    "label" : "Patient Name",
+    "value" : "Lyall, Kathryn",
+    "type" : "text"
+  }, {
+    "label" : "Age",
+    "value" : "43Y 1M",
+    "type" : "text"
+  }, {
+    "label" : "Gender",
+    "value" : "Female",
+    "type" : "text"
+  }, {
+    "label" : "DOB",
+    "value" : "10/14/1982",
+    "type" : "text"
+  }, {
+    "label" : "Phone",
+    "value" : "404-416-1879",
+    "type" : "text"
+  }, {
+    "label" : "Account Number",
+    "value" : "19107",
+    "type" : "text"
+  }, {
+    "label" : "Claim No",
+    "value" : "63415",
+    "type" : "text"
+  }, {
+    "label" : "Service Date",
+    "value" : "12/03/2025",
+    "type" : "text"
+  }, {
+    "label" : "Claim Date",
+    "value" : "12/03/2025",
+    "type" : "text"
+  }, {
+    "label" : "Appt Facility",
+    "value" : "OFFICE:NextIn I",
+    "type" : "text"
+  }, {
+    "label" : "Servicing Provider",
+    "value" : "CHEEMA, NAIMA W",
+    "type" : "text"
+  }, {
+    "label" : "Resource",
+    "value" : "CHEEMA, NAIMA W",
+    "type" : "text"
+  }, {
+    "label" : "Copay",
+    "value" : "0.00",
+    "type" : "text"
+  }, {
+    "label" : "Pt. Uncoverd Amt",
+    "value" : "0.0",
+    "type" : "text"
+  }, {
+    "label" : "POS",
+    "value" : "11",
+    "type" : "text"
+  }, {
+    "label" : "Billing",
+    "value" : "CHEEMA, NAIMA W",
+    "type" : "text"
+  }, {
+    "label" : "Rendering",
+    "value" : "CHEEMA, NAIMA W",
+    "type" : "text"
+  }, {
+    "label" : "Supervisor",
+    "value" : "CHEEMA, NAIMA W",
+    "type" : "text"
+  }, {
+    "label" : "Claim Status",
+    "value" : "Coding Audit",
+    "type" : "select"
+  }, {
+    "label" : "Insurance",
+    "value" : "Cigna",
+    "type" : "text"
+  } ],
+  "tables" : [ {
+    "name" : "ICD Codes",
+    "headers" : [ "#", "Code", "Name" ],
+    "rows" : [ {
+      "#" : "1",
+      "Code" : "F10.11",
+      "Name" : "Alcohol abuse, in remission"
+    }, {
+      "#" : "2",
+      "Code" : "E03.9",
+      "Name" : "Hypothyroidism, unspecified"
+    }, {
+      "#" : "3",
+      "Code" : "F41.1",
+      "Name" : "Generalized anxiety disorder"
+    }, {
+      "#" : "4",
+      "Code" : "N39.0",
+      "Name" : "Urinary tract infection, site not specified"
+    } ]
+  }, {
+    "name" : "CPT/HCPCS",
+    "headers" : [ "#", "Code", "POS", "TOS", "SDOS", "EDOS", "M1", "M2", "M3", "M4", "ICD1", "ICD2", "ICD3", "ICD4", "Units", "Billed Fee", "Pro Id" ],
+    "rows" : [ {
+      "#" : "1",
+      "Code" : "99213",
+      "POS" : "11",
+      "TOS" : "1",
+      "SDOS" : "12/03/2025",
+      "EDOS" : "12/03/2025",
+      "ICD1" : "1",
+      "ICD2" : "2",
+      "ICD3" : "3",
+      "ICD4" : "4",
+      "Units" : "1",
+      "Billed Fee" : "200.00",
+      "Pro Id" : "822147440"
+    }, {
+      "#" : "2",
+      "Code" : "96372",
+      "POS" : "11",
+      "TOS" : "",
+      "SDOS" : "12/03/2025",
+      "EDOS" : "12/03/2025",
+      "ICD1" : "2",
+      "Units" : "1",
+      "Billed Fee" : "50.00",
+      "Pro Id" : "822147440"
+    }, {
+      "#" : "3",
+      "Code" : "81002",
+      "POS" : "11",
+      "TOS" : "1",
+      "SDOS" : "12/03/2025",
+      "EDOS" : "12/03/2025",
+      "ICD1" : "4",
+      "Units" : "1",
+      "Billed Fee" : "12.00",
+      "Pro Id" : "822147440"
+    }, {
+      "#" : "4",
+      "Code" : "G8420",
+      "POS" : "11",
+      "TOS" : "1",
+      "SDOS" : "12/03/2025",
+      "EDOS" : "12/03/2025",
+      "ICD1" : "2",
+      "Units" : "1",
+      "Billed Fee" : "0.01",
+      "Pro Id" : "822147440"
+    }, {
+      "#" : "5",
+      "Code" : "G8510",
+      "POS" : "11",
+      "TOS" : "1",
+      "SDOS" : "12/03/2025",
+      "EDOS" : "12/03/2025",
+      "ICD1" : "2",
+      "Units" : "1",
+      "Billed Fee" : "0.01",
+      "Pro Id" : "822147440"
+    } ]
+  } ],
+  "summary" : {
+    "patient_responsibility" : "50.03",
+    "payments" : "0.00",
+    "balance" : "50.03",
+    "total_charges" : "262.02"
+  },
+  "billing_notes" : "Rawat,Ravi 12/05/2025 04:17:45 AM > Change 99213 to 99214; Add Mod 59 to 81002; Change 80304 to 80307; Add Mod 25 to 99214; We DO NOT ever bill VIVITROL add J2315 with 6 U; Add Mod with J2315"
+}

@@ -1,29 +1,38 @@
 package com.automation.ai;
 
+import com.WL.core.Point;
 import com.WL.core.SikuliService;
 import com.WL.util.ScreenshotService;
 import com.WL.util.TextService;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Automates the Evolent clinical Q/A wizard: detects question screens with AI,
- * answers from CSV lookup, clicks the matching option, then advances until
+ * Automates the Evolent clinical Q/A wizard. Selects answers from the saved
+ * document or configured lookup and advances until
  * {@code print.png} appears or {@code maxQuestions} is reached.
  */
 public class ClinicalQAFlowService {
 
     private static final Logger logger = LoggerFactory.getLogger(ClinicalQAFlowService.class);
+    private static final ObjectMapper JSON = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
 
     private final ScreenshotService screenshotService;
     private final LLMServiceImageToJson imageToJson;
     private final String lookupPath;
+    private final String documentText;
+    private final String requestContext;
     private final String doneImageName;
     private final int maxQuestions;
     private final String screenshotBaseName;
@@ -43,6 +52,8 @@ public class ClinicalQAFlowService {
 	this.screenshotService = builder.screenshotService;
 	this.imageToJson = builder.imageToJson;
 	this.lookupPath = builder.lookupPath;
+	this.documentText = builder.documentText;
+	this.requestContext = builder.requestContext;
 	this.doneImageName = builder.doneImageName;
 	this.maxQuestions = builder.maxQuestions;
 	this.screenshotBaseName = builder.screenshotBaseName;
@@ -82,7 +93,9 @@ public class ClinicalQAFlowService {
 	    }
 
 	    String imagePath = captureScreenshot(questionCount);
-	    Map<String, Object> detection = imageToJson.isClinicalQuestionScreen(imagePath);
+	    Map<String, Object> detection = documentText == null
+		    ? imageToJson.isClinicalQuestionScreen(imagePath)
+		    : imageToJson.selectClinicalAnswerFromDocument(imagePath, documentText, requestContext);
 	    boolean isQuestion = Boolean.TRUE.equals(detection.get("is_question_screen"));
 
 	    if (!isQuestion) {
@@ -102,7 +115,9 @@ public class ClinicalQAFlowService {
 
 	    idleRounds = 0;
 
-	    Map<String, Object> result = imageToJson.selectClinicalAnswer(imagePath, lookupPath);
+	    Map<String, Object> result = documentText == null
+		    ? imageToJson.selectClinicalAnswer(imagePath, lookupPath)
+		    : detection;
 	    answered.add(result);
 
 	    String imageAnswer = stringVal(result.get("image_answer"));
@@ -110,15 +125,14 @@ public class ClinicalQAFlowService {
 		imageAnswer = stringVal(result.get("selected_answer"));
 	    }
 
-	    logger.info("Q{} question='{}' lookup='{}' click='{}'", questionCount + 1, result.get("question"),
-		    result.get("lookup_answer"), imageAnswer);
+	    logger.info("Q{} question='{}' source='{}' click='{}'", questionCount + 1, result.get("question"),
+		    result.get("source"), imageAnswer);
 
 	    if (liveMode) {
-		if (!imageAnswer.isBlank()) {
-		    boolean answerClicked = SikuliService.clickText(imageAnswer);
-		    if (!answerClicked) {
-			logger.warn("Failed to click answer text: {}", imageAnswer);
-		    }
+		if (documentText != null) {
+		    clickDocumentAnswer(imageAnswer);
+		} else if (!imageAnswer.isBlank() && !SikuliService.clickText(imageAnswer)) {
+		    logger.warn("Failed to click answer text: {}", imageAnswer);
 		}
 		clickNext();
 	    }
@@ -136,21 +150,38 @@ public class ClinicalQAFlowService {
 	return new ClinicalQAFlowResult(questionCount, answered, doneByPrint);
     }
 
+    private void clickDocumentAnswer(String answer) throws IOException {
+	int left = (int) Math.floor(startXPercent);
+	int top = (int) Math.floor(startYPercent);
+	int right = (int) Math.ceil(startXPercent + widthPercent);
+	int bottom = (int) Math.ceil(startYPercent + heightPercent);
+	int[] region = {left, top, right - left, bottom - top};
+	List<Point> matches = SikuliService.findTextCoordinates(answer, true, region, true);
+	if (matches.size() != 1) {
+	    throw new IOException("Could not locate a unique matching answer in the questionnaire region");
+	}
+	Point target = matches.get(0);
+	if (!TextService.clickAtLocation(new java.awt.Point(target.getX(), target.getY()))) {
+	    throw new IOException("Could not click the matching answer in the questionnaire region");
+	}
+    }
+
     private void clickNext() throws InterruptedException {
 	if (!clickNextAfterAnswer) {
 	    return;
 	}
-	Thread.sleep(pauseAfterClickMs);
-
-	boolean nextClicked = TextService.clickText("Next");
-	if (!nextClicked && nextButtonImage != null && !nextButtonImage.isBlank()) {
-	    nextClicked = SikuliService.click(nextButtonImage, 5);
-	}
-	if (nextClicked) {
-	    logger.info("Clicked Next");
-	} else {
-	    logger.warn("Failed to click Next — tried text 'Next' and image '{}'", nextButtonImage);
-	}
+	Thread.sleep(2000);
+//
+//	boolean nextClicked = TextService.clickText("Next");
+//	if (!nextClicked && nextButtonImage != null && !nextButtonImage.isBlank()) {
+//	    nextClicked = SikuliService.click(nextButtonImage, 5);
+//	}
+//	if (nextClicked) {
+//	    logger.info("Clicked Next");
+//	} else {
+//	    logger.warn("Failed to click Next — tried text 'Next' and image '{}'", nextButtonImage);
+//	}
+	SikuliService.click(nextButtonImage, 5);
 	SikuliService.pressEnter();
 	Thread.sleep(pauseAfterNextMs);
     }
@@ -184,6 +215,8 @@ public class ClinicalQAFlowService {
 	private ScreenshotService screenshotService = new ScreenshotService();
 	private LLMServiceImageToJson imageToJson = new LLMServiceImageToJson(new LLMService());
 	private String lookupPath = "resources/clinical_qa.csv";
+	private String documentText;
+	private String requestContext = "";
 	private String doneImageName = "print.png";
 	private int maxQuestions = 5;
 	private String screenshotBaseName = "clinical_qa";
@@ -212,6 +245,40 @@ public class ClinicalQAFlowService {
 	public Builder lookupPath(String lookupPath) {
 	    this.lookupPath = lookupPath;
 	    return this;
+	}
+
+	/** Loads the case's UTF-8 OCR file from resources/ragFiles for the vision prompt. */
+	public Builder dataFile(String fileName) throws IOException {
+	    if (fileName == null || fileName.isBlank()) {
+		throw new IllegalArgumentException("dataFile must be the saved OCR filename for this case");
+	    }
+	    Path directory = Path.of("resources", "ragFiles");
+	    Path file = directory.resolve(fileName).normalize();
+	    if (!directory.equals(file.getParent())) {
+		throw new IllegalArgumentException("dataFile must name a file directly in resources/ragFiles");
+	    }
+	    String text = Files.readString(file);
+	    if (text.isBlank()) {
+		throw new IOException("The saved OCR file contains no text");
+	    }
+	    this.documentText = text;
+	    return this;
+	}
+
+	/** Loads the current request metadata used to locate matching evidence in the OCR file. */
+	public Builder requestContextFiles(Path codesFile, Path detailsFile) throws IOException {
+	    JsonNode codes = readRequestContext(codesFile);
+	    JsonNode details = readRequestContext(detailsFile);
+	    this.requestContext = JSON.writeValueAsString(Map.of("codes", codes, "detailsTab", details));
+	    return this;
+	}
+
+	private static JsonNode readRequestContext(Path path) throws IOException {
+	    JsonNode context = JSON.readTree(Files.readString(path));
+	    if (context == null || !context.isObject() || context.isEmpty() || context.has("error") || context.has("raw")) {
+		throw new IOException("Expected a current request JSON object in " + path);
+	    }
+	    return context;
 	}
 
 	public Builder doneImageName(String doneImageName) {
@@ -277,6 +344,9 @@ public class ClinicalQAFlowService {
 	}
 
 	public ClinicalQAFlowService build() {
+	    if (!requestContext.isEmpty() && documentText == null) {
+		throw new IllegalStateException("A dataFile is required with requestContextFiles");
+	    }
 	    return new ClinicalQAFlowService(this);
 	}
     }

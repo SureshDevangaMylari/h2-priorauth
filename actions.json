@@ -1,0 +1,66 @@
+
+
+[{action=CHANGE, type=ICD, target='E04.9', value='E03.2', modifier='null', modifierTarget='null', description='Change ICD code E04.9 to E03.2', originalText='Change E04.9 to E03.2'}, BillingAction{action=ADD, type=MODIFIER, target='null', value='null', modifier='59', modifierTarget='81002', description='Add modifier 59 to CPT code 81002', originalText='Add Mod 59 to 81002'}, BillingAction{action=CHANGE, type=CPT, target='80304', value='1111', modifier='null', modifierTarget='null', description='Change CPT code 80304 to 1111', originalText='Change 80304 to 1111'}, BillingAction{action=ADD, type=MODIFIER, target='null', value='null', modifier='25', modifierTarget='99214', description='Add modifier 25 to CPT code 99214', originalText='Add Mod 25 to 99214'}, BillingAction{action=ADD, type=CPT, target='J2315', value='null', modifier='null', modifierTarget='null', description='Add CPT code J2315 with charge amount', originalText='add J2315 with $'}, BillingAction{action=ADD, type=MODIFIER, target='null', value='null', modifier='7', modifierTarget='J2315', description='Add modifier 7 to CPT code J2315', originalText='Add J7 Mod. with J2315'}]
+
+[
+  {
+    "action": "CHANGE",
+    "type": "CPT",
+    "target": "99213",
+    "value": "99214",
+    "modifier": null,
+    "modifierTarget": null,
+    "description": "Change CPT code 99213 to 99214",
+    "originalText": "Change 99213 to 99214"
+  },
+  {
+    "action": "ADD",
+    "type": "MODIFIER",
+    "target": null,
+    "value": null,
+    "modifier": "88",
+    "modifierTarget": "99999",
+    "description": "Add modifier 88 to CPT code 99999",
+    "originalText": "Add Mod 88 to 99999"
+  },
+  {
+    "action": "CHANGE",
+    "type": "CPT",
+    "target": "80304",
+    "value": "1111",
+    "modifier": null,
+    "modifierTarget": null,
+    "description": "Change CPT code 80304 to 1111",
+    "originalText": "Change 80304 to 1111"
+  },
+  {
+    "action": "ADD",
+    "type": "MODIFIER",
+    "target": null,
+    "value": null,
+    "modifier": "25",
+    "modifierTarget": "99214",
+    "description": "Add modifier 25 to CPT code 99214",
+    "originalText": "Add Mod 25 to 99214"
+  },
+  {
+    "action": "ADD",
+    "type": "CPT",
+    "target": "J2315",
+    "value": null,
+    "modifier": null,
+    "modifierTarget": null,
+    "description": "Add CPT code J2315 with $ (note: WE DO NOT ever bill VINITROL)",
+    "originalText": "WE DO NOT ever bill VINITROL add J2315 with $"
+  },
+  {
+    "action": "ADD",
+    "type": "MODIFIER",
+    "target": null,
+    "value": null,
+    "modifier": "7",
+    "modifierTarget": "J2315",
+    "description": "Add modifier 7 to CPT code J2315",
+    "originalText": "Add J7 Mod. with J2315"
+  }
+]

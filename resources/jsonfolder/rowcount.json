@@ -1,0 +1,13 @@
+{
+  "patient_name" : "SMITH, JANE",
+  "gender" : "F",
+  "age" : "35",
+  "dob" : "05/12/1988",
+  "appointment_date" : "06/15/2023 10:00 AM",
+  "insurance" : "Blue Cross Blue Shield",
+  "auth_type" : "Authorization",
+  "status" : "Active",
+  "wh_number" : "WH123456",
+  "w_number" : "W789012",
+  "effective_date" : "06/15/2023"
+}

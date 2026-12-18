@@ -1,0 +1,28 @@
+{
+  "diagnosis_data" : {
+    "code_set" : "ICD10",
+    "drg_version" : "43.1",
+    "primary" : "Y",
+    "codes" : [ {
+      "code" : "A63.0",
+      "description" : "Anogenital (venereal) warts"
+    } ]
+  },
+  "procedure_data" : [ {
+    "code" : "",
+    "description" : "",
+    "date" : "",
+    "provider" : ""
+  } ],
+  "hcpcs_cpt_codes" : [ {
+    "code" : "54065",
+    "description" : "DESTRUCTION PENIS LESION(S)",
+    "quantity" : "1",
+    "date" : "05/29/26",
+    "provider" : "Rittenhouse,Jerry R"
+  } ],
+  "hcpcs_cpt_modifiers" : [ {
+    "modifier" : "",
+    "description" : ""
+  } ]
+}

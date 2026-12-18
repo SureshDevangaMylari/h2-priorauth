@@ -1,0 +1,26 @@
+{
+  "content_type" : "table",
+  "headers" : [ "Name", "Mnemonic", "Type", "Service", "On Staff" ],
+  "rows" : [ {
+    "Name" : "Dainiak,Christophe",
+    "Mnemonic" : "DAICR",
+    "Type" : "Physician",
+    "Service" : "",
+    "On Staff" : "Yes"
+  } ],
+  "summary" : {
+    "Address" : "AVH Surgical Associates\n7 Page Hill Rd",
+    "City, State, Zip" : "BERLIN, NH 03570",
+    "Phone, FAX" : "(603)326-7050, (603)752-6474",
+    "Full Name with Credentials" : "Dainiak,Christophe, MD",
+    "Admit Priv" : "Yes",
+    "On Staff" : "Yes",
+    "Provider Group" : "Gastroenterology",
+    "Allow Scribe Documentation for Author Reports" : "",
+    "NPI Number" : "1710942354",
+    "Specialty" : "Gastroenterology",
+    "Pager" : "",
+    "Ordering Physician" : "Yes"
+  },
+  "billing_notes" : "Search term: Dainiak,Christophe"
+}

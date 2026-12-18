@@ -1,17 +1,5 @@
 package com.automation.ai;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import okhttp3.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import javax.imageio.IIOImage;
-import javax.imageio.ImageIO;
-import javax.imageio.ImageWriteParam;
-import javax.imageio.ImageWriter;
-import javax.imageio.stream.ImageOutputStream;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -19,10 +7,36 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import javax.imageio.IIOImage;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageWriteParam;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import io.github.cdimascio.dotenv.Dotenv;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
 
 /**
  * Global LLM service — the ONLY class that talks to the self-hosted model.
@@ -59,18 +73,16 @@ import java.util.regex.Pattern;
 public class LLMService {
 
     private static final Logger logger = LoggerFactory.getLogger(LLMService.class);
-    /** Same logical base as {@code LLM_BASE_URL=http://10.1.242.250/v1}; chat uses …/v1/chat/completions. */
-    private static final String DEFAULT_API_URL = "http://10.1.242.250/v1/chat/completions";
-    /** Must match a model id returned by GET /v1/models on the self-hosted server. */
-    private static final String DEFAULT_MODEL = "Qwen/Qwen3-VL-30B-A3B-Instruct";
-    /** Used when {@code LLM_API_KEY} is unset; override via env in deployment. */
-    private static final String DEFAULT_API_KEY = "87aed034064dad7fc743e26a8453c8747de203ccd696122e6d6b51526f8202d8";
+    /** Same logical base as {@code LLM_BASE_URL=http://10.1.242.249/v1}; chat uses …/v1/chat/completions. */
+    private static final String DEFAULT_API_URL = "http://10.1.242.249/v1/chat/completions";
+    /** Served model name from GET /v1/models — must be exact. */
+    private static final String DEFAULT_MODEL = "qwen3-vl-30b";
     private static final String DEFAULT_EMBEDDING_MODEL = "Qwen/Qwen3-Embedding-0.6B";
     private static final MediaType JSON_TYPE = MediaType.parse("application/json; charset=utf-8");
 
     private final String apiUrl;
     private final String model;
-    /** Env {@code LLM_API_KEY} when set, else {@link #DEFAULT_API_KEY}; sent as {@code Authorization: Bearer …}. */
+    /** The only credential used by this service; sent as {@code Authorization: Bearer …}. */
     private final String apiKey;
     private final String embeddingApiUrl;
     private final String embeddingModel;
@@ -95,7 +107,7 @@ public class LLMService {
         this.embeddingModel = resolveEmbeddingModel();
         this.http = new OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
-                .readTimeout(120, TimeUnit.SECONDS)
+                .readTimeout(180, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS)
                 .build();
     }
@@ -488,9 +500,11 @@ public class LLMService {
     }
 
     private Request.Builder authorize(Request.Builder b) {
-        if (apiKey != null && !apiKey.isBlank()) {
-            b.header("Authorization", "Bearer " + apiKey.trim());
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                    "LLM_API_KEY is not configured. Set it in the environment or in a local .env file.");
         }
+        b.header("Authorization", "Bearer " + apiKey.trim());
         return b;
     }
 
@@ -519,7 +533,12 @@ public class LLMService {
     private static String resolveEnvApiKey() {
         String env = System.getenv("LLM_API_KEY");
         if (env != null && !env.isBlank()) return env.trim();
-        return DEFAULT_API_KEY;
+        try {
+            String dotenv = Dotenv.configure().ignoreIfMissing().load().get("LLM_API_KEY");
+            return dotenv != null ? dotenv.trim() : "";
+        } catch (RuntimeException ignored) {
+            return "";
+        }
     }
 
     private static String resolveEmbeddingUrl(String chatCompletionsUrl) {

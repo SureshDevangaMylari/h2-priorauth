@@ -1,0 +1,17 @@
+{
+  "icd_codes" : { },
+  "cpt_codes" : {
+    "80304" : {
+      "code" : "80304",
+      "fee" : 50.0,
+      "units" : 1,
+      "modifiers" : [ ]
+    },
+    "99213" : {
+      "code" : "99213",
+      "fee" : 200.0,
+      "units" : 1,
+      "modifiers" : [ ]
+    }
+  }
+}

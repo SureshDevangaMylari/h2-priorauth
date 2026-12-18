@@ -15,58 +15,47 @@ import com.microsoft.playwright.Playwright;
 
 public class Init2 {
 
-    public static void main(String[] args) throws Exception {
-	H2FLow flow = new H2FLow();
+	public static void main(String[] args) throws Exception {
+
 //	try (Playwright playwright = Playwright.create()) {
 //	    Browser browser = playwright.chromium().connectOverCDP("http://localhost:9222");
 //	    // Use eisting context or create a new one
 //	    BrowserContext context = browser.contexts().isEmpty() ? browser.newContext() : browser.contexts().get(0);
 
-	Init2 i = new Init2();
-
-	Thread loginThread = new Thread(() -> {
-
-	    try {
-		i.login();
-	    } catch (InterruptedException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
-	    }
-
-	});
-	i.login();
-	flow.executeFlow();
-	Thread thread2 = new Thread(new H2HandlerThread());
-
-	thread2.start();
+		System.out.println("======================");
+		Thread thread = new Thread(new H2HandlerThread());
+		// thread.start();
+		H2HandlerThread2 handler = new H2HandlerThread2();
+		handler.startThread();
+		H2Service hs = new H2Service();
+		hs.loginApp();
+		H2FLowSingle flow = new H2FLowSingle();
+		Thread.sleep(2000);
+		flow.executeFlow(handler);
 
 //	}
-    }
+	}
 
-    void login() throws InterruptedException {
-//	App.open("chrome");
-	App.open("C:\\Program Files\\Omnissa\\Omnissa Horizon Client\\horizon-client.exe");
+	void login() throws InterruptedException {
+		App.open("chrome");
+		handleThreads();
+		App.open("C:\\Program Files\\Omnissa\\Omnissa Horizon Client\\horizon-client.exe");
+		System.out.println("C:\\Program Files\\Omnissa\\Omnissa Horizon Client\\horizon-client.exe");
 
-	Thread.sleep(3000);
+		SikuliService.doubleClick("ads.avnh");
+		SikuliService.doubleClick("meditechWeb.png");
+		// meditecglogin
+		// meditechWeb
+		// retry
 
-	RobotUtil.hotKey(KeyEvent.VK_CONTROL, KeyEvent.VK_L);
+	}
 
-	Thread.sleep(2000);
-	SikuliService.typeText("https://ads.avhnh.org/portal/webclient/#/desktop");
+	void handleThreads() {
 
-	Thread.sleep(1000);
-	SikuliService.pressEnter();
+		Thread th = new Thread(() -> {
 
-	SikuliService.click("meditecglogin.png",10);
-
-	SikuliService.click("meditechWeb.png",10);
-	// meditecglogin
-	// meditechWeb
-	// retry
-
-    }
-
-    
+		});
+	}
 }
 
 // "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\playwright"

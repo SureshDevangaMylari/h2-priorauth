@@ -1,6 +1,7 @@
 package com.WL;
 
 import com.WL.util.RootPath;
+import com.WL.util.TextService;
 
 import org.sikuli.basics.Settings;
 import org.sikuli.script.*;
@@ -10,77 +11,44 @@ public class H2HandlerThread implements Runnable {
     @Override
     public void run() {
 
-        Screen sc = new Screen();
+	 
+	TextService tx = new TextService();
+	// OPTIONAL:
+	Settings.AutoWaitTimeout = 0;
 
-        // OPTIONAL:
-        Settings.AutoWaitTimeout = 0;
+	String[] images = {
 
-        String[] images = {
+		"Return", "Try again", "logon","log in", "Signon", "Reset", "Terminate", "Launch New Session" };
 
-                "ads.avnh.png",
-                "GeneralPool.png",
-                "Tryagain.png",
-                "skipForNow.png",
-                "meditechWeb.png",
-                "logon.png",
-                "Signon.png",
-                "retry.png",
-                "Reset.png",
-                "Terminate.png",
-                "LaunchNewSession.png",
-                "clickhere.png",
-                "Authorizaton&referral.png",
-                "return.png"
-        };
+	while (true) {
 
-        while (true) {
+	    System.out.println("running thread");
 
-            System.out.println("running thread");
+	    for (String img : images) {
 
-            for (String img : images) {
+		try {
 
-                try {
+		   
+		    tx.doubleClickText(img, 2);
+System.out.println("clicked text {}" +img);
+		} catch (Exception e) {
 
-                    String path =
-                            RootPath.BASE_DIR
-                                    + "/resources/images/"
-                                    + img;
+		    // IGNORE
+		}
+	    }
 
-                    // FAST SEARCH
-                    Match match =
-                            sc.exists(path, 0);
+	    System.out.println("end loop");
 
-                    // IF FOUND
-                    if (match != null) {
-
-                        System.out.println(
-                                "FOUND: " + img);
-
-                        // CLICK WITHOUT RE-SEARCH
-                        sc.doubleClick(match);
-
-                        Thread.sleep(1500);
-                    }
-
-                } catch (Exception e) {
-
-                    // IGNORE
-                }
-            }
-
-            System.out.println("end loop");
-
-            try {
-                Thread.sleep(200);
-            } catch (Exception e) {
-            }
-        }
+	    try {
+		Thread.sleep(200);
+	    } catch (Exception e) {
+	    }
+	}
     }
 
     public static void main(String[] args) {
 
-        Thread thread =
-                new Thread(new H2HandlerThread());
+	Thread thread = new Thread(new H2HandlerThread());
 
         thread.start();
     }
