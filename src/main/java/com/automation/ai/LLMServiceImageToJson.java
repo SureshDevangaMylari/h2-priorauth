@@ -1324,5 +1324,8 @@ public class LLMServiceImageToJson {
 	    service.readAndSave(imagePath, outputPath);
 	}
     }
+    void understandCase(){
+    	
+    }
 }
 
