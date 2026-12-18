@@ -80,74 +80,81 @@ public class ClinicalQAFlowService {
      * answered.
      */
     public ClinicalQAFlowResult run() throws IOException, InterruptedException {
-	List<Map<String, Object>> answered = new ArrayList<>();
-	int questionCount = 0;
-	int idleRounds = 0;
-	boolean doneByPrint = false;
+        List<Map<String, Object>> answered = new ArrayList<>();
+        int questionCount = 0;
+        int idleRounds = 0;
+        boolean doneByPrint = false;
 
-	while (questionCount < maxQuestions) {
-	    if (isDoneScreen()) {
-		doneByPrint = true;
-		logger.info("Done image '{}' found — stopping Q/A loop", doneImageName);
-		break;
-	    }
+        // CHANGED: read codes.json, detailsTab.json, and the full OCR file once
+        Map<String, Object> caseUnderstanding = null;
+        if (documentText != null) {
+            caseUnderstanding = imageToJson.understandCase(documentText, requestContext);
+        }
 
-	    String imagePath = captureScreenshot(questionCount);
-	    Map<String, Object> detection = documentText == null
-		    ? imageToJson.isClinicalQuestionScreen(imagePath)
-		    : imageToJson.selectClinicalAnswerFromDocument(imagePath, documentText, requestContext);
-	    boolean isQuestion = Boolean.TRUE.equals(detection.get("is_question_screen"));
+        while (questionCount < maxQuestions) {
+            if (isDoneScreen()) {
+                doneByPrint = true;
+                logger.info("Done image '{}' found — stopping Q/A loop", doneImageName);
+                break;
+            }
 
-	    if (!isQuestion) {
-		logger.info("Screen is not a clinical Q/A question (screenshot: {})", imagePath);
-		idleRounds++;
-		if (isDoneScreen()) {
-		    doneByPrint = true;
-		    break;
-		}
-		if (idleRounds >= maxIdleRounds) {
-		    logger.warn("Stopping after {} non-question screens without print image", maxIdleRounds);
-		    break;
-		}
-		Thread.sleep(2000);
-		continue;
-	    }
+            String imagePath = captureScreenshot(questionCount);
+            Map<String, Object> detection = documentText == null
+                    ? imageToJson.isClinicalQuestionScreen(imagePath)
+                    // CHANGED: was selectClinicalAnswerFromDocument(imagePath, documentText, requestContext)
+                    : imageToJson.selectClinicalAnswerFromCase(imagePath, caseUnderstanding, documentText);
+            boolean isQuestion = Boolean.TRUE.equals(detection.get("is_question_screen"));
 
-	    idleRounds = 0;
+            if (!isQuestion) {
+                logger.info("Screen is not a clinical Q/A question (screenshot: {})", imagePath);
+                idleRounds++;
+                if (isDoneScreen()) {
+                    doneByPrint = true;
+                    break;
+                }
+                if (idleRounds >= maxIdleRounds) {
+                    logger.warn("Stopping after {} non-question screens without print image", maxIdleRounds);
+                    break;
+                }
+                Thread.sleep(2000);
+                continue;
+            }
 
-	    Map<String, Object> result = documentText == null
-		    ? imageToJson.selectClinicalAnswer(imagePath, lookupPath)
-		    : detection;
-	    answered.add(result);
+            idleRounds = 0;
 
-	    String imageAnswer = stringVal(result.get("image_answer"));
-	    if (imageAnswer.isBlank()) {
-		imageAnswer = stringVal(result.get("selected_answer"));
-	    }
+            Map<String, Object> result = documentText == null
+                    ? imageToJson.selectClinicalAnswer(imagePath, lookupPath)
+                    : detection;
+            answered.add(result);
 
-	    logger.info("Q{} question='{}' source='{}' click='{}'", questionCount + 1, result.get("question"),
-		    result.get("source"), imageAnswer);
+            String imageAnswer = stringVal(result.get("image_answer"));
+            if (imageAnswer.isBlank()) {
+                imageAnswer = stringVal(result.get("selected_answer"));
+            }
 
-	    if (liveMode) {
-		if (documentText != null) {
-		    clickDocumentAnswer(imageAnswer);
-		} else if (!imageAnswer.isBlank() && !SikuliService.clickText(imageAnswer)) {
-		    logger.warn("Failed to click answer text: {}", imageAnswer);
-		}
-		clickNext();
-	    }
+            logger.info("Q{} question='{}' source='{}' click='{}'", questionCount + 1, result.get("question"),
+                    result.get("source"), imageAnswer);
 
-	    Thread.sleep(pauseAfterQuestionMs);
-	    questionCount++;
-	}
+            if (liveMode) {
+                if (documentText != null) {
+                    clickDocumentAnswer(imageAnswer);
+                } else if (!imageAnswer.isBlank() && !SikuliService.clickText(imageAnswer)) {
+                    logger.warn("Failed to click answer text: {}", imageAnswer);
+                }
+                clickNext();
+            }
 
-	if (!doneByPrint && liveMode) {
-	    doneByPrint = SikuliService.waitUntilLoad(doneImageName, 60, 0.8);
-	} else if (!doneByPrint) {
-	    doneByPrint = isDoneScreen();
-	}
+            Thread.sleep(pauseAfterQuestionMs);
+            questionCount++;
+        }
 
-	return new ClinicalQAFlowResult(questionCount, answered, doneByPrint);
+        if (!doneByPrint && liveMode) {
+            doneByPrint = SikuliService.waitUntilLoad(doneImageName, 60, 0.8);
+        } else if (!doneByPrint) {
+            doneByPrint = isDoneScreen();
+        }
+
+        return new ClinicalQAFlowResult(questionCount, answered, doneByPrint);
     }
 
     private void clickDocumentAnswer(String answer) throws IOException {
